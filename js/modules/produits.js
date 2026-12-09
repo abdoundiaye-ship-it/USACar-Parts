@@ -50,7 +50,8 @@ const Produits = (() => {
       <div class="page-header">
         <h2>Produits</h2>
         <div class="page-header-actions">
-          <button class="btn btn-ghost btn-sm" onclick="Produits.exportData()">⬇️ Exporter</button>
+          <button class="btn btn-ghost btn-sm" onclick="Produits.exportData()">⬇️ Exporter CSV</button>
+          <button class="btn btn-ghost btn-sm" onclick="printPage('Liste des Produits')">🖨️ Imprimer</button>
           <button class="btn btn-primary" onclick="Produits.createForm()">+ Nouveau Produit</button>
         </div>
       </div>

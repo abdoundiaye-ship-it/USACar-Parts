@@ -202,6 +202,39 @@ function printElement(html) {
   area.innerHTML = '';
 }
 
+/* ---- Print current page content (tables, KPIs) with branded header ---- */
+function printPage(title) {
+  const content = el('mainContent');
+  if (!content) return;
+
+  const today = new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' });
+
+  // Clone the page content, strip interactive/action elements
+  const clone = content.cloneNode(true);
+  clone.querySelectorAll('button, .btn, input, select, .search-bar, .page-header-actions').forEach(e => e.remove());
+
+  const html = `
+    <div class="rapport-print">
+      <div class="rapport-print-header">
+        <div>
+          <div style="font-size:22px;font-weight:800;color:#1a3a5c">USA PARTS AUTO</div>
+          <div style="font-size:12px;color:#64748b">Pièces Détachées Automobiles · Dakar, Sénégal</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:18px;font-weight:700;color:#1a3a5c">${title}</div>
+          <div style="font-size:12px;color:#64748b">Généré le ${today}</div>
+        </div>
+      </div>
+      <hr style="border:none;border-top:2px solid #1a3a5c;margin:12px 0 20px" />
+      ${clone.innerHTML}
+      <div style="margin-top:32px;font-size:10px;color:#94a3b8;text-align:center;border-top:1px solid #e2e8f0;padding-top:10px">
+        USA PARTS AUTO ERP — ${title} — ${today}
+      </div>
+    </div>`;
+
+  printElement(html);
+}
+
 /* ---- Category Colors ---- */
 const CAT_COLORS = [
   '#2563a8','#e63946','#2ecc71','#f39c12','#9b59b6',

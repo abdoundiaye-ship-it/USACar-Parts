@@ -52,7 +52,8 @@ const PriceList = (() => {
       <div class="page-header">
         <h2>Liste des Prix</h2>
         <div class="page-header-actions">
-          <button class="btn btn-ghost btn-sm" onclick="PriceList.exportData()">⬇️ Exporter</button>
+          <button class="btn btn-ghost btn-sm" onclick="PriceList.exportData()">⬇️ Exporter CSV</button>
+          <button class="btn btn-ghost btn-sm" onclick="printPage('Liste des Prix')">🖨️ Imprimer</button>
         </div>
       </div>
       <div class="card" style="margin-bottom:16px;padding:14px 20px;font-size:13px;color:var(--text-muted)">

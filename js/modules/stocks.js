@@ -131,6 +131,8 @@ const Stocks = (() => {
       <div class="page-header">
         <h2>Stocks</h2>
         <div class="page-header-actions">
+          <button class="btn btn-ghost btn-sm" onclick="Stocks.exportStocks()">⬇️ Exporter CSV</button>
+          <button class="btn btn-ghost btn-sm" onclick="printPage('État des Stocks')">🖨️ Imprimer</button>
           <button class="btn btn-primary" onclick="Stocks.ajusterStock()">+ Mouvement Manuel</button>
         </div>
       </div>
@@ -184,7 +186,8 @@ const Stocks = (() => {
       <div class="page-header">
         <h2>Mouvements de Stock</h2>
         <div class="page-header-actions">
-          <button class="btn btn-ghost btn-sm" onclick="Stocks.exportMouvements()">⬇️ Exporter</button>
+          <button class="btn btn-ghost btn-sm" onclick="Stocks.exportMouvements()">⬇️ Exporter CSV</button>
+          <button class="btn btn-ghost btn-sm" onclick="printPage('Mouvements de Stock')">🖨️ Imprimer</button>
           <button class="btn btn-primary" onclick="Stocks.ajusterStock()">+ Nouveau Mouvement</button>
         </div>
       </div>
@@ -286,6 +289,25 @@ const Stocks = (() => {
     });
   }
 
+  async function exportStocks() {
+    await load();
+    const rows = computeStocks().map(s => ({
+      sku: s.produit.sku,
+      nom: s.produit.nom,
+      categorie: s.produit.categorie,
+      entree: s.entree,
+      sortie: s.sortie,
+      actuel: s.actuel,
+      prix_moyen: Math.round(s.prixMoyen),
+      valeur: s.actuel > 0 ? Math.round(s.valeur) : 0,
+    }));
+    exportCSV('stocks.csv', [
+      { key: 'sku', label: 'SKU' }, { key: 'nom', label: 'Produit' }, { key: 'categorie', label: 'Catégorie' },
+      { key: 'entree', label: 'Entrées' }, { key: 'sortie', label: 'Sorties' }, { key: 'actuel', label: 'Stock Actuel' },
+      { key: 'prix_moyen', label: 'Prix Moyen (FCFA)' }, { key: 'valeur', label: 'Valeur Stock (FCFA)' },
+    ], rows);
+  }
+
   async function exportMouvements() {
     await load();
     const prodMap = Object.fromEntries(_produits.map(p => [p.id, p]));
@@ -298,5 +320,5 @@ const Stocks = (() => {
     ], rows);
   }
 
-  return { renderStocks, renderMouvements, load, computeStocks, getStock, ajusterStock, deleteMouvement, exportMouvements, _onSearch };
+  return { renderStocks, renderMouvements, load, computeStocks, getStock, ajusterStock, deleteMouvement, exportStocks, exportMouvements, _onSearch };
 })();
